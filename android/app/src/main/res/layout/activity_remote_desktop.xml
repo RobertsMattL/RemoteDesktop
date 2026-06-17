@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Remote screen display -->
+    <com.remotedesktop.RemoteDesktopView
+        android:id="@+id/remoteView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <!-- Floating toolbar (top-right) -->
+    <LinearLayout
+        android:id="@+id/toolbar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:orientation="horizontal"
+        android:background="#CC000000"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:layout_margin="8dp">
+
+        <ImageButton
+            android:id="@+id/btnKeyboard"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_menu_edit"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="#FFFFFF"
+            android:contentDescription="Toggle keyboard"/>
+
+        <ImageButton
+            android:id="@+id/btnScrollUp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/arrow_up_float"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="#FFFFFF"
+            android:contentDescription="Scroll up"/>
+
+        <ImageButton
+            android:id="@+id/btnScrollDown"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/arrow_down_float"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="#FFFFFF"
+            android:contentDescription="Scroll down"/>
+
+        <ImageButton
+            android:id="@+id/btnDisconnect"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="#FF5555"
+            android:contentDescription="Disconnect"/>
+
+    </LinearLayout>
+
+    <!-- Toolbar toggle button (always visible, bottom-right corner) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnToggleToolbar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:src="@android:drawable/ic_menu_more"
+        android:contentDescription="Toggle toolbar"
+        app:fabSize="mini"
+        xmlns:app="http://schemas.android.com/apk/res-auto"/>
+
+    <!-- Status bar (top-left) -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="8dp"
+        android:padding="4dp"
+        android:background="#88000000"
+        android:textColor="#AAFFFFFF"
+        android:textSize="11sp"
+        android:text="Connecting…"/>
+
+    <!-- Hidden input for keyboard text capture -->
+    <EditText
+        android:id="@+id/hiddenInput"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="invisible"
+        android:inputType="text"
+        android:imeOptions="actionSend"/>
+
+</FrameLayout>
