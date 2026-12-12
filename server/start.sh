@@ -15,5 +15,17 @@ source .venv/bin/activate
 pip install -q --upgrade pip
 pip install -q -r requirements.txt
 
+# Free the port if something is already listening on it
+PORT="${PORT:-8080}"
+PIDS="$(lsof -ti "tcp:$PORT" || true)"
+if [ -n "$PIDS" ]; then
+    echo "Port $PORT in use by PID(s) $PIDS — killing..."
+    kill $PIDS 2>/dev/null || true
+    sleep 1
+    # Force-kill any that survived
+    STILL="$(lsof -ti "tcp:$PORT" || true)"
+    [ -n "$STILL" ] && kill -9 $STILL 2>/dev/null || true
+fi
+
 # Run
-REMOTE_DESKTOP_PIN="${PIN:-1234}" python3 server.py
+PORT="$PORT" REMOTE_DESKTOP_PIN="${PIN:-1234}" python3 server.py
